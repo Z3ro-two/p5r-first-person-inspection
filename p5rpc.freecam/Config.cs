@@ -1,114 +1,63 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
+using System.Runtime.InteropServices;
 using p5rpc.freecam.Template.Configuration;
 using Reloaded.Mod.Interfaces.Structs;
 
-namespace p5rpc.freecam.Configuration
+namespace p5rpc.freecam.Configuration;
+
+public class Config : Configurable<Config>
 {
-    public class Config : Configurable<Config>
+    [DisplayName("Enable first-person inspection")]
+    [Description("Allows the first-person toggle. The F4 Freecam remains available separately.")]
+    [DefaultValue(true)]
+    public bool InspectionEnabled { get; set; } = true;
+
+    [DisplayName("Keyboard toggle")]
+    [DefaultValue(InspectionKey.F5)]
+    public InspectionKey ToggleKey { get; set; } = InspectionKey.F5;
+
+    [DisplayName("Mouse sensitivity")]
+    [Description("Radians per Windows cursor pixel. Larger values turn faster.")]
+    [DefaultValue(0.003)]
+    [SliderControlParams(minimum: 0.001, maximum: 0.012, smallChange: 0.0005)]
+    public double MouseSensitivity { get; set; } = 0.003;
+
+    [DisplayName("Gamepad toggle")]
+    [Description("View is the default. RightStick and Disabled are alternatives.")]
+    [DefaultValue(InspectionPadButton.View)]
+    public InspectionPadButton GamepadToggle { get; set; } = InspectionPadButton.View;
+
+    [DisplayName("Right stick sensitivity")]
+    [Description("Maximum turn speed in radians per second.")]
+    [DefaultValue(2.4)]
+    [SliderControlParams(minimum: 0.3, maximum: 6.0, smallChange: 0.1)]
+    public double StickSensitivity { get; set; } = 2.4;
+
+    [DisplayName("Right stick dead zone")]
+    [Description("Fraction of the stick radius ignored around the center.")]
+    [DefaultValue(0.24)]
+    [SliderControlParams(minimum: 0.05, maximum: 0.60, smallChange: 0.01)]
+    public double StickDeadZone { get; set; } = 0.24;
+
+    internal void ApplyInspection() => configure_inspection(
+        InspectionEnabled ? 1u : 0u, (int)ToggleKey, (float)MouseSensitivity,
+        (float)StickSensitivity, (float)StickDeadZone, (ushort)GamepadToggle);
+
+    [DllImport("p5r_freecam", ExactSpelling = true)]
+    private static extern void configure_inspection(
+        uint enabled, int toggleKey, float mouseScale, float stickSpeed, float deadZone, ushort padButton);
+
+    public enum InspectionKey
     {
-        /*
-            User Properties:
-                - Please put all of your configurable properties here.
-    
-            By default, configuration saves as "Config.json" in mod user config folder.    
-            Need more config files/classes? See Configuration.cs
-    
-            Available Attributes:
-            - Category
-            - DisplayName
-            - Description
-            - DefaultValue
-
-            // Technically Supported but not Useful
-            - Browsable
-            - Localizable
-
-            The `DefaultValue` attribute is used as part of the `Reset` button in Reloaded-Launcher.
-        */
-
-        [DisplayName("String")]
-        [Description("This is a string.")]
-        [DefaultValue("Default Name")]
-        public string String { get; set; } = "Default Name";
-
-        [DisplayName("Int")]
-        [Description("This is an int.")]
-        [DefaultValue(42)]
-        public int Integer { get; set; } = 42;
-
-        [DisplayName("Bool")]
-        [Description("This is a bool.")]
-        [DefaultValue(true)]
-        public bool Boolean { get; set; } = true;
-
-        [DisplayName("Float")]
-        [Description("This is a floating point number.")]
-        [DefaultValue(6.987654F)]
-        public float Float { get; set; } = 6.987654F;
-
-        [DisplayName("Enum")]
-        [Description("This is an enumerable.")]
-        [DefaultValue(SampleEnum.ILoveIt)]
-        public SampleEnum Reloaded { get; set; } = SampleEnum.ILoveIt;
-
-        public enum SampleEnum
-        {
-            NoOpinion,
-            Sucks,
-            IsMediocre,
-            IsOk,
-            IsCool,
-            ILoveIt
-        }
-
-        [DisplayName("Int Slider")]
-        [Description("This is a int that uses a slider control similar to a volume control slider.")]
-        [DefaultValue(100)]
-        [SliderControlParams(
-            minimum: 0.0,
-            maximum: 100.0,
-            smallChange: 1.0,
-            largeChange: 10.0,
-            tickFrequency: 10,
-            isSnapToTickEnabled: false,
-            tickPlacement: SliderControlTickPlacement.BottomRight,
-            showTextField: true,
-            isTextFieldEditable: true,
-            textValidationRegex: "\\d{1-3}")]
-        public int IntSlider { get; set; } = 100;
-
-        [DisplayName("Double Slider")]
-        [Description("This is a double that uses a slider control without any frills.")]
-        [DefaultValue(0.5)]
-        [SliderControlParams(minimum: 0.0, maximum: 1.0)]
-        public double DoubleSlider { get; set; } = 0.5;
-
-        [DisplayName("File Picker")]
-        [Description("This is a sample file picker.")]
-        [DefaultValue("")]
-        [FilePickerParams(title: "Choose a File to load from")]
-        public string File { get; set; } = "";
-
-        [DisplayName("Folder Picker")]
-        [Description("Opens a file picker but locked to only allow folder selections.")]
-        [DefaultValue("")]
-        [FolderPickerParams(
-            initialFolderPath: Environment.SpecialFolder.Desktop,
-            userCanEditPathText: false,
-            title: "Custom Folder Select",
-            okButtonLabel: "Choose Folder",
-            fileNameLabel: "ModFolder",
-            multiSelect: true,
-            forceFileSystem: true)]
-        public string Folder { get; set; } = "";
+        F5 = 0x74, F6, F7, F8, F10 = 0x79, F11, F12
     }
 
-    /// <summary>
-    /// Allows you to override certain aspects of the configuration creation process (e.g. create multiple configurations).
-    /// Override elements in <see cref="ConfiguratorMixinBase"/> for finer control.
-    /// </summary>
-    public class ConfiguratorMixin : ConfiguratorMixinBase
+    public enum InspectionPadButton
     {
-        // 
+        Disabled = 0,
+        View = 0x0020,
+        RightStick = 0x0080
     }
 }
+
+public class ConfiguratorMixin : ConfiguratorMixinBase { }

@@ -88,7 +88,19 @@ namespace p5rpc.freecam.Template.Configuration
         /// </summary>
         /// <param name="filePath">The full file path of the config.</param>
         /// <param name="configName">The name of the configuration.</param>
-        public static TParentType FromFile(string filePath, string configName) => ReadFrom(filePath, configName);
+        public static TParentType FromFile(string filePath, string configName)
+        {
+            try
+            {
+                return ReadFrom(filePath, configName);
+            }
+            catch (JsonException)
+            {
+                var defaults = new TParentType();
+                defaults.Initialize(filePath, configName);
+                return defaults;
+            }
+        }
 
         /* Event */
 
@@ -113,7 +125,16 @@ namespace p5rpc.freecam.Template.Configuration
             {
                 // Load and copy events.
                 // Note: External program might still be writing to file while this is being executed, so we need to keep retrying.
-                var newConfig = Utilities.TryGetValue(() => ReadFrom(FilePath!, ConfigName!), 250, 2);
+                TParentType newConfig;
+                try
+                {
+                    newConfig = Utilities.TryGetValue(() => ReadFrom(FilePath!, ConfigName!), 250, 2);
+                }
+                catch (TimeoutException)
+                {
+                    // Keep the last working settings if an external editor leaves an invalid file.
+                    return;
+                }
                 newConfig.ConfigurationUpdated = ConfigurationUpdated;
 
                 // Disable events for this instance.
@@ -134,7 +155,7 @@ namespace p5rpc.freecam.Template.Configuration
         private static TParentType ReadFrom(string filePath, string configName)
         {
             var result = (File.Exists(filePath)
-                ? JsonSerializer.Deserialize<TParentType>(File.ReadAllBytes(filePath), SerializerOptions)
+                ? JsonSerializer.Deserialize<TParentType>(File.ReadAllText(filePath), SerializerOptions)
                 : new TParentType()) ?? new TParentType();
 
             result.Initialize(filePath, configName);

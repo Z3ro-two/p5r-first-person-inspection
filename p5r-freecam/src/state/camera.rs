@@ -296,6 +296,7 @@ impl UpdateTask for Freecam {
         if !ctx.flags.contains(FreecamFlags::OPENED_DEBUG_WINDOW) {
             if let Err(e) = crate::gui::app::init_debug_window() {
                 logln!(Error, "An error occurred while initializing the debugger GUI: {}", e);
+                ctx.flags |= FreecamFlags::CLOSED_DEBUG_WINDOW;
             }
             ctx.flags |= FreecamFlags::OPENED_DEBUG_WINDOW;
         } else if !ctx.flags.contains(FreecamFlags::CLOSED_DEBUG_WINDOW) {

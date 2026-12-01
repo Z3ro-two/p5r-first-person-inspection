@@ -4,6 +4,7 @@ use opengfd::kernel::allocator::GfdAllocator;
 use riri_mod_tools_proc::riri_hook_fn;
 use riri_mod_tools_rt::{logln, sigscan_resolver};
 use crate::state::camera::Freecam;
+use crate::state::inspection::Inspection;
 use opengfd::kernel::task::Task as GfdTask;
 
 #[no_mangle]
@@ -26,6 +27,8 @@ pub unsafe extern "C" fn TITLE_RES_PROC_LOOP(p_task: *mut u8) -> u64 {
     if INITIALIZED_FREECAM.get().is_none() {
         let new_task = GfdTask::<GfdAllocator, Freecam>::new_update(10, 0, 0, 0, GfdAllocator);
         logln!(Information, "Freecam task: {}", new_task);
+        // GFD runs higher update priorities first. Apply the inspection view after field logic.
+        GfdTask::<GfdAllocator, Inspection>::new_update(0, 0, 0, 0, GfdAllocator);
         let _ = INITIALIZED_FREECAM.set(());
     }
     original_function!(p_task)

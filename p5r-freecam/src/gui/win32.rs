@@ -120,8 +120,8 @@ impl Window {
 impl Drop for Window {
     fn drop(&mut self) {
         unsafe {
-            DestroyWindow(self.handle).unwrap();
-            UnregisterClassW(PCWSTR(self.class_name.as_ptr()), Some(self.instance)).unwrap();
+            let _ = DestroyWindow(self.handle);
+            let _ = UnregisterClassW(PCWSTR(self.class_name.as_ptr()), Some(self.instance));
         }
     }
 }

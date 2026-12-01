@@ -1,8 +1,8 @@
 Id = "persona5royal.mod.freecam.riri"
 Reloaded2Id = "p5rpc.freecam"
 LoggerPrefix = "P5R Freecam"
-Name = "P5R Freecam"
-Author = "Rirurin"
+Name = "P5R Freecam + First-Person Inspection"
+Author = "Rirurin (Freecam), Z3ro-two (Inspection)"
 PackageType = "Mod"
 DocsFile = "index.html"
 Tags = [ "camera" ]
@@ -10,7 +10,7 @@ IsDependency = false
 ClientSide = false
 
 Icon = "icon.jxl"
-Reloaded2Icon = "Icon.png"
+Reloaded2Icon = "Preview.png"
 SupportedGames = [ "persona5royal", "p5r.exe" ]
 
 [CargoImport]
@@ -21,20 +21,13 @@ ProjectUrl = true
 
 [[Credits]]
 Name = "Rirurin"
-Role = "Main Developer"
+Role = "Original Freecam author"
 Url = "https://riri.wtf"
 
-[UpdateSourceData]
-[UpdateSourceData.Gamebanana]
-ItemType = "Mod"
-ItemId = 559400
-
-[UpdateSourceData.Github]
-UserName = "Rirurin"
-RepositoryName = "p5r-freecam"
-
-[UpdateSourceData.Nuget]
-RepositoryUrls = [ "https://packages.sewer56.moe/v3/index.json" ]
+[[Credits]]
+Name = "Z3ro-two"
+Role = "First-person inspection and fork changes"
+Url = "https://github.com/Z3ro-two"
 
 [[R2Dependencies]]
 Id = "p5rpc.modloader"
@@ -59,22 +52,6 @@ ReleaseMetadataFileName = "Reloaded.Memory.SigScan.ReloadedII.ReleaseMetadata.js
 [R2Dependencies.UpdateSourceData.Github]
 UserName = "Reloaded-Project"
 RepositoryName = "Reloaded.Memory.SigScan"
-
-[[R2Dependencies]]
-Id = "SharedScans.Reloaded"
-HasInterface = true
-[R2Dependencies.UpdateSourceData]
-[R2Dependencies.UpdateSourceData.Github]
-UserName = "RyoTune"
-RepositoryName = "SharedScans"
-
-[[R2Dependencies]]
-Id = "Ryo.Reloaded"
-HasInterface = true
-[R2Dependencies.UpdateSourceData]
-[R2Dependencies.UpdateSourceData.Github]
-UserName = "RyoTune"
-RepositoryName = "Ryo"
 
 [[R2Dependencies]]
 Id = "p5rpc.opengfd"

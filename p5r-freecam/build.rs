@@ -63,6 +63,7 @@ where P: AsRef<Path>
         .csharp_make_extern_delegates(Some( |x| !x.starts_with("_")))
         .calling_convention_type_dllimport("StdCall".to_owned())
         .calling_convention_type_fnptr("Stdcall".to_owned())
+        .treat_pointer_types_as_nint(true)
         .reloaded_hooks_inject_assembly_attribute(Some(|fn_name| {
             // find_assembly_attribute_in_method(class, fn_name)
             find_assembly_attribute_in_method(fn_name)

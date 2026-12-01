@@ -1,4 +1,4 @@
-﻿/*
+/*
  * This file and other files in the `Template` folder are intended to be left unedited (if possible),
  * to make it easier to upgrade to newer versions of the template.
 */
@@ -73,6 +73,7 @@ namespace p5rpc.freecam.Template
                 Owner = this,
                 Configuration = _configuration,
             });
+            _configuration.ApplyInspection();
         }
 
         private void OnConfigurationUpdated(IConfigurable obj)
@@ -84,6 +85,7 @@ namespace p5rpc.freecam.Template
 
             // Replace configuration with new.
             _configuration = (Config)obj;
+            _configuration.ApplyInspection();
             _mod.ConfigurationUpdated(_configuration);
         }
 

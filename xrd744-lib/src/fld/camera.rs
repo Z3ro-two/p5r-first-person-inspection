@@ -195,12 +195,25 @@ where A: Allocator + Clone {
 }
 
 impl Camera {
+    pub fn current_field_camera() -> Option<&'static mut Self> {
+        let task = GfdTask::<GfdAllocator, Self>::find_by_str_mut("field camera CTRL")?;
+        task.get_main_work_mut()
+    }
+
+    pub fn is_locked(&self) -> bool {
+        self.flag.contains(CameraFlags::CAMERA_LOCKED)
+    }
+
+    pub fn set_locked(&mut self, locked: bool) {
+        self.flag.set(CameraFlags::CAMERA_LOCKED, locked);
+    }
+
     pub fn handle_freecam_onoff(active: bool) -> bool {
         match GfdTask::<GfdAllocator, Self>::find_by_str_mut("field camera CTRL") {
             Some(task) => {
                 let ctx = task.get_main_work_mut().unwrap();
                 logln!(Verbose, "field camera CTRL: 0x{:x}", &raw const *ctx as usize);
-                ctx.flag.set(CameraFlags::CAMERA_LOCKED, active);
+                ctx.set_locked(active);
                 true
             },
             None => false

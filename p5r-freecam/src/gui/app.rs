@@ -165,6 +165,9 @@ impl App {
     }
 
     pub fn frame(hwnd: HWND, delta: f32) -> Result<bool, Box<dyn Error>> {
+        if APP_GLB.lock()?.flags.contains(AppGlobalFlags::WINDOW_CLOSED) {
+            return Ok(false);
+        }
         // Handle window messages
         let mut msg: MaybeUninit<MSG> = MaybeUninit::uninit();
         unsafe {
@@ -247,11 +250,15 @@ pub fn update_debug_window(delta: f32) -> Result<bool, Box<dyn Error>> {
 }
 
 pub fn shutdown_debug_window() {
-    // Box all the global resources to call their destructors
-    let _platform_box = unsafe { Box::from_raw(PLATFORM_GLB.get().unwrap().as_ptr()) };
-    let _imgui_box = unsafe { Box::from_raw(IMGUI_GLB.get().unwrap().as_ptr()) };
-    let _renderer_box = unsafe { Box::from_raw(RENDERER_GLB.get().unwrap().as_ptr()) };
-    let _window_box = unsafe { Box::from_raw(WINDOW_GLB.get().unwrap().as_ptr()) };
+    // Keep callbacks away from the single-use GUI pointers during destruction.
+    APP_GLB.lock().unwrap_or_else(|err| err.into_inner()).flags |= AppGlobalFlags::WINDOW_CLOSED;
+    unsafe {
+        drop(Box::from_raw(RENDERER_GLB.get().unwrap().as_ptr()));
+        drop(Box::from_raw(PLATFORM_GLB.get().unwrap().as_ptr()));
+        drop(Box::from_raw(IMPLOT_GLB.get().unwrap().as_ptr()));
+        drop(Box::from_raw(IMGUI_GLB.get().unwrap().as_ptr()));
+        drop(Box::from_raw(WINDOW_GLB.get().unwrap().as_ptr()));
+    }
 }
 
 pub fn get_hwnd() -> HWND {

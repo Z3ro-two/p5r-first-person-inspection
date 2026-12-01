@@ -21,6 +21,7 @@ pub mod hooks {
 pub mod state {
     pub mod camera;
     pub mod controls;
+    pub(crate) mod inspection;
     pub mod io;
     pub mod node;
     pub mod path;

@@ -1,6 +1,6 @@
 [package]
 name = "p5r-freecam"
-description = "Freecam mod for Persona 5 Royal"
+description = "Freecam and temporary first-person inspection for Persona 5 Royal"
 version.workspace = true
 authors.workspace = true
 categories.workspace = true
@@ -15,7 +15,7 @@ bitflags = "2.9.1"
 glam = "0.30.5"
 imgui = { git = "https://github.com/rirurin/imgui-rs", features = ["docking", "tables-api"] }
 implot = { git = "https://github.com/rirurin/implot-rs" }
-opengfd = { git = "https://github.com/rirurin/opengfd", default-features = false, features = [ "v1-core", "image_loader", "serialize" ] }
+opengfd = { git = "https://github.com/rirurin/opengfd", rev = "281bd83fdd0a4272c9f94d9d02d56f3f70724a5d", default-features = false, features = [ "v1-core", "image_loader", "serialize" ] }
 rkyv = "0.8.12"
 riri-file-dialog = { git = "https://github.com/rirurin/riri-file-dialog" }
 riri-inspector-components = { git = "https://github.com/rirurin/riri-imgui-components", features = ["imgui-riri"] }
@@ -37,6 +37,7 @@ features = [
     "Win32_System_Threading",
     "Win32_UI_WindowsAndMessaging",
     "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Input_XboxController",
     "Win32_UI_Shell",
     "Win32_UI_Shell_Common"
 ]

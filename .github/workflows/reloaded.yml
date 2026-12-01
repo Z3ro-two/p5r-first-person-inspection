@@ -42,6 +42,7 @@ env:
 
 jobs:
   build:
+    if: github.repository == 'rirurin/p5r-freecam'
     runs-on: windows-latest
     defaults:
       run:

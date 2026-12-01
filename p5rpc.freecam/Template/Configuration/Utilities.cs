@@ -8,7 +8,7 @@ namespace p5rpc.freecam.Template.Configuration
         /// <param name="timeout">The timeout in milliseconds.</param>
         /// <param name="sleepTime">Amount of sleep per iteration/attempt.</param>
         /// <param name="token">Token that allows for cancellation of the task.</param>
-        /// <exception cref="Exception">Timeout expired.</exception>
+        /// <exception cref="TimeoutException">Timeout expired.</exception>
         public static T TryGetValue<T>(Func<T> getValue, int timeout, int sleepTime, CancellationToken token = default) where T : new()
         {
             Stopwatch watch = new Stopwatch();
@@ -33,7 +33,7 @@ namespace p5rpc.freecam.Template.Configuration
             }
 
             if (valueSet == false)
-                throw new Exception($"Timeout limit {timeout} exceeded.");
+                throw new TimeoutException($"Timeout limit {timeout} exceeded.");
 
             return value;
         }

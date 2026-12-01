@@ -4,6 +4,7 @@ use opengfd::kernel::allocator::GfdAllocator;
 use opengfd::kernel::graphics::GraphicsGlobal;
 use riri_mod_tools_rt::logln;
 use windows::Win32::UI::Input::KeyboardAndMouse::{GetAsyncKeyState, GetFocus, VIRTUAL_KEY};
+use windows::Win32::UI::WindowsAndMessaging::{GetClassNameW, GetForegroundWindow};
 use xrd744_lib::btl::package::Package;
 use crate::gui::app::APP_GLB;
 use crate::state::camera::{Freecam, FreecamFlags, FREQUENCY_SPEED_TICK};
@@ -11,11 +12,22 @@ use opengfd::kernel::task::Task as GfdTask;
 
 impl Freecam {
     pub fn check_key_pressed(vk: VIRTUAL_KEY) -> bool {
-        let platform = unsafe { crate::globals::get_platform_global().unwrap() };
-        match unsafe { GetFocus() } == platform.get_hwnd() {
-            true => unsafe { GetAsyncKeyState(vk.0 as i32) & 1 != 0 },
-            false => false
+        Self::game_has_focus() && unsafe { GetAsyncKeyState(vk.0 as i32) & 1 != 0 }
+    }
+
+    pub(crate) fn game_has_focus() -> bool {
+        let window = unsafe { GetFocus() };
+        if window.is_invalid() || window != unsafe { GetForegroundWindow() } {
+            return false;
         }
+        if let Some(platform) = unsafe { crate::globals::get_platform_global() } {
+            return window == platform.get_hwnd();
+        }
+
+        // The platform signature is absent in some Steam builds.
+        let mut class = [0; 16];
+        let length = unsafe { GetClassNameW(window, &mut class) };
+        length == 3 && class[..3].iter().copied().eq("P5R".encode_utf16())
     }
 
     pub(crate) fn draw_contents_controls(&mut self, ui: &Ui) {
