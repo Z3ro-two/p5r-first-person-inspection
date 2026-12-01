@@ -7,11 +7,11 @@ members = [
 resolver = "2"
 
 [workspace.package]
-version = "0.3.0"
+version = "0.3.1"
 authors = [ "Rirurin", "Z3ro-two" ]
 categories = [ "games" ]
-homepage = "https://riri.wtf"
-repository = "https://github.com/Z3ro-two/p5r-freecam"
+homepage = "https://github.com/Z3ro-two/p5r-first-person-inspection"
+repository = "https://github.com/Z3ro-two/p5r-first-person-inspection"
 license-file = "LICENSE"
 edition = "2021"
 

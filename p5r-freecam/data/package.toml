@@ -1,8 +1,8 @@
 Id = "persona5royal.mod.freecam.riri"
 Reloaded2Id = "p5rpc.freecam"
 LoggerPrefix = "P5R Freecam"
-Name = "P5R Freecam + First-Person Inspection"
-Author = "Rirurin (Freecam), Z3ro-two (Inspection)"
+Name = "P5R First-Person Inspection"
+Author = "Z3ro-two"
 PackageType = "Mod"
 DocsFile = "index.html"
 Tags = [ "camera" ]

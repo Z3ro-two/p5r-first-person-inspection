@@ -72,3 +72,14 @@ The direct Reloaded II manifest retains Persona Essentials, Reloaded Hooks,
 SigScan, OpenGFD and Riri Mod Runtime. OpenGFD uses SharedScans directly and brings in Ryo through Riri CRI ADX. The C# build
 ships its NuGet runtime assemblies including System.IO.Hashing, as used by
 the generated bindings. The separate OpenGFD checkout is a build input.
+
+## Building from source
+
+Use the .NET 9 SDK, Rust nightly with `rust-src` and the MSVC x64 target, and
+an OpenGFD checkout at the revision declared in `p5r-freecam/Cargo.toml`.
+Put its path in `env.local.yaml` using the key `opengfd-path`.
+The release was built on Rust nightly `75a3786af` with the checked-in Cargo lockfile. Release builds use `CXXFLAGS=/DNDEBUG` to remove C++ assertion paths, Rust `--remap-path-prefix` to remove machine paths, and `DebugType=none` for the managed build.
+
+Set `RELOADEDIIMODS` to a separate staging directory before running
+`Build.ps1`. Copy the staged `p5rpc.freecam` directory into your test Reloaded II
+installation alongside the dependencies declared in its `ModConfig.json`.

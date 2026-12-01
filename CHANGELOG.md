@@ -1,5 +1,11 @@
 # Recent Changes
 
+## 0.3.1
+
+- Renamed the mod to P5R First-Person Inspection and updated the Reloaded II author and project link.
+- Simplified the player guide and moved build instructions to the technical documentation.
+- Kept the original Freecam credits and the existing mod ID. The known shutdown issue still applies.
+
 ## 0.3.0
 
 - Hardened Freecam GUI teardown when its window is already closing.

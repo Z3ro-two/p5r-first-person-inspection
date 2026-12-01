@@ -1,9 +1,9 @@
 {
     "ModId":  "p5rpc.freecam",
-    "ModName":  "P5R Freecam + First-Person Inspection",
-    "ModAuthor":  "Rirurin (Freecam), Z3ro-two (Inspection)",
-    "ModVersion":  "0.3.0",
-    "ModDescription":  "Freecam and temporary first-person inspection for Persona 5 Royal",
+    "ModName":  "P5R First-Person Inspection",
+    "ModAuthor":  "Z3ro-two",
+    "ModVersion":  "0.3.1",
+    "ModDescription":  "Temporary first-person field inspection for Persona 5 Royal, with the original Freecam included",
     "ModDll":  "p5rpc.freecam.dll",
     "ModIcon":  "Icon.png",
     "ModR2RManagedDll32":  "",
@@ -78,5 +78,5 @@
                            "persona5royal",
                            "p5r.exe"
                        ],
-    "ProjectUrl":  "https://github.com/Z3ro-two/p5r-freecam"
+    "ProjectUrl":  "https://github.com/Z3ro-two/p5r-first-person-inspection"
 }

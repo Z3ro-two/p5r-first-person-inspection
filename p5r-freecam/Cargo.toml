@@ -1,6 +1,6 @@
 [package]
 name = "p5r-freecam"
-description = "Freecam and temporary first-person inspection for Persona 5 Royal"
+description = "Temporary first-person field inspection for Persona 5 Royal, with the original Freecam included"
 version.workspace = true
 authors.workspace = true
 categories.workspace = true
