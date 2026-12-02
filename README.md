@@ -28,7 +28,11 @@ The mod requires Persona Essentials, Reloaded.Hooks, Reloaded SigScan, OpenGFD f
 
 ## Credits and license
 
-**Z3ro-two** created the first-person inspection changes. This mod is a fork of [P5R Freecam by Rirurin](https://github.com/rirurin/p5r-freecam), who wrote the original Freecam and camera tools.
+P5R First-Person Inspection is an independent project based on [P5R Freecam by Rirurin](https://github.com/rirurin/p5r-freecam), who developed the original Freecam and camera tools.
+
+The first-person inspection functionality was developed under the direction of Z3ro-two using OpenAI Codex and ChatGPT.
+
+The original Git history, authorship, and GPL-3.0 license are preserved.
 
 The mod is licensed under [GPL-3.0](LICENSE). The bundled Noto Sans font uses the [SIL Open Font License 1.1](OFL-NotoSans.txt).
 
